@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 主题模式属性 -->
+    <attr name="themeMode" format="enum">
+        <enum name="light" value="0" />
+        <enum name="dark" value="1" />
+        <enum name="auto" value="2" />
+    </attr>
+
+    <!-- 自定义颜色属性 -->
+    <attr name="colorBackground" format="color" />
+    <attr name="colorSurface" format="color" />
+    <attr name="colorOnSurface" format="color" />
+    <attr name="colorOnSurfaceVariant" format="color" />
+    <attr name="colorWebViewBackground" format="color" />
+</resources>

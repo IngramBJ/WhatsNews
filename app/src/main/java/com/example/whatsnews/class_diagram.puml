@@ -1,0 +1,292 @@
+@startuml WhatsNews核心类图
+
+' 活动类
+class MainActivity {
+  -appBarConfiguration: AppBarConfiguration
+  -binding: ActivityMainBinding
+  -sessionManager: SessionManager
+  -themeManager: ThemeManager
+  +onCreate(savedInstanceState: Bundle?)
+  +onCreateOptionsMenu(menu: Menu): Boolean
+  +onOptionsItemSelected(item: MenuItem): Boolean
+  +onSupportNavigateUp(): Boolean
+  -setupNavigationHeader()
+}
+
+' 视图模型类
+abstract class BaseViewModel {
+  #_rssItems: MutableLiveData<List<RssItem>>
+  #_isLoading: MutableLiveData<Boolean>
+  #_error: MutableLiveData<String?>
+  +rssItems: LiveData<List<RssItem>>
+  +isLoading: LiveData<Boolean>
+  +error: LiveData<String?>
+}
+
+class DomesticViewModel {
+  -newsPreloader: NewsPreloader
+  -filteredSources: Set<String>?
+  +loadNews()
+  +loadCachedNews()
+  +getAllSourcesWithNames(): List<Pair<String, String>>
+  +getFilteredSources(): Set<String>
+  +updateFilteredSources(sources: Set<String>)
+}
+
+class EnglishViewModel {
+  -newsPreloader: NewsPreloader
+  -currentPage: Int
+  -isLoadingMore: Boolean
+  -pageSize: Int
+  -usedSources: MutableSet<String>
+  +loadNews()
+  +loadCachedNews()
+  +loadMoreNews()
+}
+
+class EntertainmentViewModel {
+  -newsPreloader: NewsPreloader
+  -currentPage: Int
+  -isLoadingMore: Boolean
+  -pageSize: Int
+  -usedSources: MutableSet<String>
+  +loadNews()
+  +loadCachedNews()
+  +loadMoreNews()
+}
+
+class TechnologyViewModel {
+  -newsPreloader: NewsPreloader
+  -filteredSources: Set<String>?
+  +loadNews()
+  +loadCachedNews()
+  +getAllSourcesWithNames(): List<Pair<String, String>>
+  +getFilteredSources(): Set<String>
+  +updateFilteredSources(sources: Set<String>)
+}
+
+' 片段类
+interface ThemeAwareFragment {
+  +onThemeChanged()
+}
+
+class DomesticFragment {
+  -binding: FragmentDomesticBinding
+  -viewModel: DomesticViewModel
+  -rssAdapter: RssAdapter
+  +onCreateView(): View
+  +onViewCreated(view: View, savedInstanceState: Bundle?)
+  +onThemeChanged()
+}
+
+class EnglishFragment {
+  -binding: FragmentEnglishBinding
+  -viewModel: EnglishViewModel
+  -rssAdapter: RssAdapter
+  +onCreateView(): View
+  +onViewCreated(view: View, savedInstanceState: Bundle?)
+  +onThemeChanged()
+}
+
+class EntertainmentFragment {
+  -binding: FragmentEntertainmentBinding
+  -viewModel: EntertainmentViewModel
+  -rssAdapter: RssAdapter
+  +onCreateView(): View
+  +onViewCreated(view: View, savedInstanceState: Bundle?)
+  +onThemeChanged()
+}
+
+class TechnologyFragment {
+  -binding: FragmentTechnologyBinding
+  -viewModel: TechnologyViewModel
+  -rssAdapter: RssAdapter
+  +onCreateView(): View
+  +onViewCreated(view: View, savedInstanceState: Bundle?)
+  +onThemeChanged()
+}
+
+' 适配器类
+class RssAdapter {
+  -rssItems: List<RssItem>
+  -onItemClick: (RssItem) -> Unit
+  -onFavoriteClick: (RssItem, Boolean) -> Unit
+  -onCommentClick: (RssItem) -> Unit
+  -dbHelper: UserDatabaseHelper
+  +onCreateViewHolder(): RssViewHolder
+  +onBindViewHolder(holder: RssViewHolder, position: Int)
+  +getItemCount(): Int
+  +updateItems(newItems: List<RssItem>)
+}
+
+class CommentsAdapter {
+  -comments: List<Comment>
+  +onCreateViewHolder(): CommentViewHolder
+  +onBindViewHolder(holder: CommentViewHolder, position: Int)
+  +getItemCount(): Int
+  +updateComments(newComments: List<Comment>)
+}
+
+' 数据库类
+class UserDatabaseHelper {
+  -DATABASE_NAME: String
+  -DATABASE_VERSION: Int
+  +onCreate(db: SQLiteDatabase)
+  +onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int)
+  +insertUser(user: User): Long
+  +getUserById(userId: Long): User?
+  +getUserByUsername(username: String): User?
+  +updateUser(user: User): Int
+  +addFavorite(favorite: Favorite): Long
+  +removeFavorite(userId: Long, newsLink: String): Int
+  +getFavorites(userId: Long): List<Favorite>
+  +isFavorite(userId: Long, newsLink: String): Boolean
+  +addComment(comment: Comment): Long
+  +getCommentsByNewsLink(newsLink: String): List<Comment>
+  +getCommentsByPostId(postId: Long): List<Comment>
+  +getCommentCount(newsLink: String): Int
+}
+
+' 模型类
+class User {
+  +userId: String
+  +username: String
+  +email: String
+  +password: String
+  +createdAt: Long
+  +lastLogin: Long
+  +gender: Int
+  +avatarId: Int
+  +avatarUri: String
+  +isAdmin: Boolean
+}
+
+class RssItem {
+  +title: String
+  +link: String
+  +description: String
+  +pubDate: Date?
+  +source: String
+  +imageUrl: String?
+  +equals(other: Any?): Boolean
+  +hashCode(): Int
+}
+
+class Comment {
+  +id: Long
+  +userId: Long
+  +userName: String
+  +newsLink: String
+  +postId: Long
+  +content: String
+  +timestamp: Long
+}
+
+class Favorite {
+  +id: Long
+  +userId: Long
+  +newsTitle: String
+  +newsLink: String
+  +newsSource: String
+  +newsImageUrl: String?
+  +timestamp: Long
+}
+
+' 工具类
+class NewsPreloader {
+  -context: Context
+  -TAG: String
+  -PREFS_NAME: String
+  -KEY_DOMESTIC_NEWS: String
+  -KEY_ENTERTAINMENT_NEWS: String
+  -KEY_TECHNOLOGY_NEWS: String
+  -KEY_ENGLISH_NEWS: String
+  -KEY_LAST_UPDATE: String
+  -sharedPreferences: SharedPreferences
+  -gson: Gson
+  +preloadAllNews()
+  +getDomesticNews(): List<RssItem>
+  +getEntertainmentNews(): List<RssItem>
+  +getTechnologyNews(): List<RssItem>
+  +getEnglishNews(): List<RssItem>
+  +saveNewsToCache(key: String, news: List<RssItem>)
+  +isDataStale(): Boolean
+}
+
+class SessionManager {
+  -context: Context
+  -sharedPreferences: SharedPreferences
+  -editor: SharedPreferences.Editor
+  -PREF_NAME: String
+  -KEY_IS_LOGGED_IN: String
+  -KEY_USER_ID: String
+  -KEY_USERNAME: String
+  +createLoginSession(userId: Long, username: String)
+  +isLoggedIn(): Boolean
+  +getUserDetails(): HashMap<String, String?>
+  +logoutUser()
+}
+
+class ThemeManager {
+  -context: Context
+  -sharedPreferences: SharedPreferences
+  -PREF_NAME: String
+  -KEY_NIGHT_MODE: String
+  +initializeTheme()
+  +isNightMode(): Boolean
+  +setNightMode(isNightMode: Boolean)
+  +toggleTheme()
+}
+
+' API类
+interface NewsApiService {
+  +getTopHeadlines(): Call<NewsResponse>
+  +searchNews(query: String): Call<NewsResponse>
+}
+
+class RetrofitClient {
+  -BASE_URL: String
+  -API_KEY: String
+  -retrofit: Retrofit
+  +getNewsApiService(): NewsApiService
+}
+
+' 关系定义
+BaseViewModel <|-- DomesticViewModel
+BaseViewModel <|-- EnglishViewModel
+BaseViewModel <|-- EntertainmentViewModel
+BaseViewModel <|-- TechnologyViewModel
+
+ThemeAwareFragment <|.. DomesticFragment
+ThemeAwareFragment <|.. EnglishFragment
+ThemeAwareFragment <|.. EntertainmentFragment
+ThemeAwareFragment <|.. TechnologyFragment
+
+DomesticFragment --> DomesticViewModel
+EnglishFragment --> EnglishViewModel
+EntertainmentFragment --> EntertainmentViewModel
+TechnologyFragment --> TechnologyViewModel
+
+DomesticFragment --> RssAdapter
+EnglishFragment --> RssAdapter
+EntertainmentFragment --> RssAdapter
+TechnologyFragment --> RssAdapter
+
+DomesticViewModel --> NewsPreloader
+EnglishViewModel --> NewsPreloader
+EntertainmentViewModel --> NewsPreloader
+TechnologyViewModel --> NewsPreloader
+
+RssAdapter --> RssItem
+RssAdapter --> UserDatabaseHelper
+
+CommentsAdapter --> Comment
+
+UserDatabaseHelper --> User
+UserDatabaseHelper --> Favorite
+UserDatabaseHelper --> Comment
+
+MainActivity --> SessionManager
+MainActivity --> ThemeManager
+
+@enduml

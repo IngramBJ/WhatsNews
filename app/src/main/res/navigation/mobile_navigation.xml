@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mobile_navigation"
+    app:startDestination="@+id/nav_domestic">
+
+    <fragment
+        android:id="@+id/nav_domestic"
+        android:name="com.example.whatsnews.ui.domestic.DomesticFragment"
+        android:label="@string/menu_domestic_news"
+        tools:layout="@layout/fragment_domestic" />
+
+    <fragment
+        android:id="@+id/nav_international"
+        android:name="com.example.whatsnews.ui.entertainment.EntertainmentFragment"
+        android:label="@string/menu_international_news"
+        tools:layout="@layout/fragment_entertainment" />
+
+    <fragment
+        android:id="@+id/nav_sports"
+        android:name="com.example.whatsnews.ui.technology.TechnologyFragment"
+        android:label="@string/menu_sports_news"
+        tools:layout="@layout/fragment_technology" />
+
+    <fragment
+        android:id="@+id/nav_english"
+        android:name="com.example.whatsnews.ui.english.EnglishFragment"
+        android:label="@string/menu_english_news"
+        tools:layout="@layout/fragment_english" />
+
+
+</navigation>

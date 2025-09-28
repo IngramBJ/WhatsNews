@@ -1,0 +1,118 @@
+@startuml WhatsNews包图
+
+package "com.example.whatsnews" {
+  package "adapter" {
+    [CommentsAdapter]
+    [FavoritesAdapter]
+    [NewsAdapter]
+    [PostsAdapter]
+    [RssAdapter]
+    [SourceFilterAdapter]
+  }
+
+  package "api" {
+    [NewsApiService]
+    [RetrofitClient]
+  }
+
+  package "auth" {
+    [LoginActivity]
+    [RegisterActivity]
+  }
+
+  package "db" {
+    [UserDatabaseHelper]
+  }
+
+  package "model" {
+    [Comment]
+    [Favorite]
+    [NewsModel]
+    [Post]
+    [RssItem]
+    [User]
+  }
+
+  package "service" {
+    [RssService]
+  }
+
+  package "ui" {
+    package "discussion" {
+      [DiscussionActivity]
+      [DiscussionViewModel]
+    }
+
+    package "domestic" {
+      [DomesticFragment]
+      [DomesticViewModel]
+    }
+
+    package "english" {
+      [EnglishFragment]
+      [EnglishViewModel]
+    }
+
+    package "entertainment" {
+      [EntertainmentFragment]
+      [EntertainmentViewModel]
+    }
+
+    package "technology" {
+      [TechnologyFragment]
+      [TechnologyViewModel]
+    }
+  }
+
+  package "util" {
+    [NewsPreloader]
+    [RssSourceManager]
+    [SessionManager]
+    [ThemeAwareFragment]
+    [ThemeManager]
+    [CircleTransform]
+  }
+
+  [MainActivity]
+  [NewsDetailActivity]
+  [CommentsActivity]
+  [CreatePostActivity]
+  [DeveloperActivity]
+  [EditProfileActivity]
+  [FavoritesActivity]
+  [ImageCropActivity]
+  [PostDetailActivity]
+  [ProfileActivity]
+  [SplashActivity]
+}
+
+' 定义包之间的关系
+ui --> model
+ui --> adapter
+ui --> util
+ui --> db
+ui --> api
+
+adapter --> model
+adapter --> db
+
+api --> model
+
+auth --> db
+auth --> model
+auth --> util
+
+service --> model
+service --> util
+
+MainActivity --> ui
+MainActivity --> util
+MainActivity --> auth
+
+CommentsActivity --> adapter
+CommentsActivity --> model
+CommentsActivity --> db
+
+NewsDetailActivity --> model
+
+@enduml

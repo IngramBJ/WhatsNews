@@ -1,0 +1,81 @@
+@startuml WhatsNews数据模型类图
+
+package "com.example.whatsnews.model" {
+  class User {
+    +userId: String
+    +username: String
+    +email: String
+    +password: String
+    +createdAt: Long
+    +lastLogin: Long
+    +gender: Int
+    +avatarId: Int
+    +avatarUri: String
+    +isAdmin: Boolean
+  }
+
+  class RssItem {
+    +title: String
+    +link: String
+    +description: String
+    +pubDate: Date?
+    +source: String
+    +imageUrl: String?
+    +equals(other: Any?): Boolean
+    +hashCode(): Int
+  }
+
+  class Comment {
+    +id: Long
+    +userId: Long
+    +userName: String
+    +newsLink: String
+    +postId: Long
+    +content: String
+    +timestamp: Long
+  }
+
+  class Favorite {
+    +id: Long
+    +userId: Long
+    +newsTitle: String
+    +newsLink: String
+    +newsSource: String
+    +newsImageUrl: String?
+    +timestamp: Long
+  }
+
+  class Post {
+    +id: Long
+    +userId: Long
+    +userName: String
+    +title: String
+    +content: String
+    +imageUri: String?
+    +timestamp: Long
+  }
+
+  class Article {
+    +source: Source
+    +author: String?
+    +title: String
+    +description: String?
+    +url: String
+    +urlToImage: String?
+    +publishedAt: String
+    +content: String?
+  }
+
+  class Source {
+    +id: String?
+    +name: String
+  }
+
+  class NewsResponse {
+    +status: String
+    +totalResults: Int
+    +articles: List<Article>
+  }
+}
+
+@enduml

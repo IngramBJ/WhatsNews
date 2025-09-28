@@ -1,0 +1,27 @@
+<resources>
+    <string name="app_name">WhatsNews</string>
+    <string name="navigation_drawer_open">Open navigation drawer</string>
+    <string name="navigation_drawer_close">Close navigation drawer</string>
+    <string name="nav_header_title">Android Studio</string>
+    <string name="nav_header_subtitle">android.studio@android.com</string>
+    <string name="nav_header_desc">Navigation header</string>
+    <string name="action_settings">Settings</string>
+    <string name="action_theme">主题</string>
+
+    <string name="menu_domestic_news">时事新闻</string>
+    <string name="menu_international_news">体娱潮流</string>
+    <string name="menu_sports_news">科技前沿</string>
+    <string name="menu_english_news">英文原刊</string>
+    <string name="menu_discussion">灌水讨论</string>
+    <string name="logout">退出登录</string>
+
+    <string name="theme_light">浅色模式</string>
+    <string name="theme_dark">深色模式</string>
+    <string name="theme_system">跟随系统</string>
+    <string name="theme_dialog_title">选择主题</string>
+
+    <string name="menu_developer">开发者</string>
+    <string name="developer_name">百京老豆</string>
+    <string name="developer_email">1478354316@qq.com</string>
+    <string name="developer_description">WhatsNews 是一款专注于提供多元化新闻及咨询的应用，致力于为用户带来便捷、高效的阅读体验。</string>
+</resources>

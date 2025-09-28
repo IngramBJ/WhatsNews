@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:showIn="navigation_view">
+
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_domestic"
+            android:icon="@drawable/ic_menu_camera"
+            android:title="@string/menu_domestic_news" />
+        <item
+            android:id="@+id/nav_international"
+            android:icon="@drawable/ic_menu_gallery"
+            android:title="@string/menu_international_news" />
+        <item
+            android:id="@+id/nav_sports"
+            android:icon="@drawable/ic_menu_slideshow"
+            android:title="@string/menu_sports_news" />
+        <item
+            android:id="@+id/nav_english"
+            android:icon="@android:drawable/ic_dialog_email"
+            android:title="@string/menu_english_news" />
+    </group>
+
+    <item android:title="">
+        <menu>
+            <item
+                android:id="@+id/nav_discussion"
+                android:icon="@android:drawable/ic_btn_speak_now"
+                android:title="@string/menu_discussion" />
+            <item
+                android:id="@+id/nav_favorites"
+                android:icon="@android:drawable/btn_star_big_on"
+                android:title="我的收藏" />
+            <item
+                android:id="@+id/nav_developer"
+                android:icon="@android:drawable/ic_menu_info_details"
+                android:title="开发团队" />
+            <item
+                android:id="@+id/nav_logout"
+                android:icon="@android:drawable/ic_lock_power_off"
+                android:title="@string/logout" />
+        </menu>
+    </item>
+</menu>
